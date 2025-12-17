@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Liya Hanan | SET D JavaScript</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:#ffffff;
+  color:#333;
+  scroll-behavior:smooth;
+}
+
+/* NAVBAR */
+nav{
+  background:#7b0000;
+  padding:12px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+nav b{color:white;}
+nav a{
+  color:white;
+  text-decoration:none;
+  margin-left:15px;
+  font-size:14px;
+}
+nav a:hover{color:#ffdada;}
+
+/* CONTAINER */
+.container{
+  max-width:900px;
+  margin:auto;
+  padding:30px;
+  text-align:center;
+}
+
+/* ABOUT */
+.about{
+  background:white;
+  padding:25px;
+  border-radius:8px;
+  box-shadow:0 0 8px rgba(0,0,0,0.1);
+  margin-bottom:30px;
+}
+
+/* BUTTON */
+.main-btn{
+  padding:10px 20px;
+  background:#7b0000;
+  color:white;
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+  margin-top:15px;
+}
+.main-btn:hover{background:#a30000;}
+
+/* TASK CARD */
+.task{
+  background:white;
+  padding:15px;
+  margin:15px 0;
+  border-radius:8px;
+  box-shadow:0 0 8px rgba(0,0,0,0.1);
+  text-align:left;
+}
+
+button{
+  padding:6px 12px;
+  background:#7b0000;
+  color:white;
+  border:none;
+  border-radius:5px;
+  cursor:pointer;
+}
+button:hover{background:#a30000;}
+
+input{
+  padding:6px;
+  margin:5px 0;
+}
+
+/* CONTACT */
+.contact{
+  background:white;
+  padding:20px;
+  margin-top:40px;
+  border-radius:8px;
+  box-shadow:0 0 8px rgba(0,0,0,0.1);
+}
+</style>
+</head>
+
+<body>
+
+<!-- MENU BAR -->
+<nav>
+<b>Liya Hanan | RNU Latvia</b>
+<div>
+<a href="https://docs.google.com/presentation/d/1dPt1EnwIhlfZ5oAYXWF1RjF6edrfemU7MKWeXHviKB0/edit?usp=drivesdk" target="_blank">Presentation</a>
+<a href="https://docs.google.com/presentation/d/1j_r4XLLMrwBBjfGP0_Pv22b7UCmdUvrzIazJIMnu2qo/edit?usp=drivesdk" target="_blank">Mini Project</a>
+<a href="https://v0-careerjournal.vercel.app/" target="_blank">Mini Website</a>
+<a href="https://github.com/liyaahanan/finaltask" target="_blank">GitHub</a>
+</div>
+</nav>
+
+<div class="container">
+
+<!-- ABOUT -->
+<div class="about">
+<h2>Liya Hanan</h2>
+<p><strong>Student at RNU Latvia</strong></p>
+<p>
+About Me
+
+I am Liya Hanan, a dedicated and enthusiastic student at RNU University, Latvia. I am currently pursuing my studies with a strong interest in web development and programming. I enjoy creating interactive and user-friendly websites using HTML, CSS, and JavaScript.
+
+As a learner, I am passionate about improving my technical skills and gaining hands-on experience through projects and practical tasks. I have worked on mini projects, JavaScript practical assignments, and presentations that have helped me strengthen my problem-solving and logical thinking abilities.
+</p>
+<p>
+This page contains my <strong>SET D –  (1–20)</strong>
+with live execution and output.
+</p>
+
+<!-- TASK BUTTON -->
+<button class="main-btn" onclick="document.getElementById('tasks').scrollIntoView()">
+View Tasks
+</button>
+</div>
+
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SET D – JavaScript Tasks</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+.section { display:none; }
+</style>
+</head>
+<body class="bg-light">
+
+<div class="container my-4">
+
+<!-- ================= MAIN MENU ================= -->
+<div id="menu">
+<h2 class="text-center mb-4">SET D – Task Dashboard</h2>
+<div class="row g-3">
+<script>
+for(let i=1;i<=30;i++){
+ document.write(`
+ <div class="col-md-4">
+   <div class="card shadow-sm">
+     <div class="card-body text-center">
+       <h6>Task ${i}</h6>
+       <button class="btn btn-primary btn-sm" onclick="openTask(${i})">Open</button>
+     </div>
+   </div>
+ </div>`);
+}
+</script>
+</div>
+</div>
+
+<script>
+function openTask(n){
+ document.querySelectorAll('.section').forEach(s=>s.style.display='none');
+ document.getElementById('menu').style.display='none';
+ document.getElementById('task'+n).style.display='block';
+}
+function back(){
+ document.querySelectorAll('.section').forEach(s=>s.style.display='none');
+ document.getElementById('menu').style.display='block';
+}
+</script>
+
+<!-- ================= TASK TEMPLATE ================= -->
+
+<!-- 1 -->
+<div id="task1" class="section card p-4">
+<h4>1. Reverse words order</h4>
+<input id="t1" class="form-control">
+<button class="btn btn-success mt-2" onclick="o1.innerText=t1.value.split(' ').reverse().join(' ')">Reverse</button>
+<p id="o1"></p><button onclick="back()" class="btn btn-secondary">Back</button>
+</div>
+
+<!-- 2 -->
+<div id="task2" class="section card p-4">
+<h4>2. Extract first, third, fourth, last</h4>
+<input id="t2" class="form-control">
+<button class="btn btn-success mt-2" onclick="
+let s=t2.value;
+o2.innerText=s[0]+' '+s[2]+' '+s[3]+' '+s[s.length-1];
+">Extract</button>
+<p id="o2"></p><button onclick="back()" class="btn btn-secondary">Back</button>
+</div>
+
+<!-- 3 -->
+<div id="task3" class="section card p-4">
+<h4>3. Longest Word</h4>
+<input id="t3" class="form-control">
+<button class="btn btn-success mt-2" onclick="o3.innerText=t3.value.split(' ').reduce((a,b)=>a.length>b.length?a:b)">Find</button>
+<p id="o3"></p><button onclick="back()" class="btn btn-secondary">Back</button>
+</div>
+
+<!-- 4 -->
+<div id="task4" class="section card p-4">
+<h4>4. Toggle Case</h4>
+<input id="t4" class="form-control">
+<button class="btn btn-success mt-2" onclick="
+o4.innerText=[...t4.value].map(c=>c===c.toUpperCase()?c.toLowerCase():c.toUpperCase()).join('');
+">Toggle</button>
+<p id="o4"></p><button onclick="back()" class="btn btn-secondary">Back</button>
+</div>
+
+<!-- 5 -->
+<div id="task5" class="section card p-4">
+<h4>5. Word & Space Count</h4>
+<input id="t5" class="form-control">
+<button class="btn btn-success mt-2" onclick="
+o5.innerText='Words:'+t5.value.trim().split(/\s+/).length+' Spaces:'+ (t5.value.split(' ').length-1);
+">Count</button>
+<p id="o5"></p><button onclick="back()" class="btn btn-secondary">Back</button>
+</div>
+
+<!-- 6 -->
+<div id="task6" class="section card p-4">
+<h4>6. Trim Extra Spaces</h4>
+<input id="t6" class="form-control">
+<button class="btn btn-success mt-2" onclick="o6.innerText=t6.value.trim().replace(/\s+/g,' ')">Clean</button>
+<p id="o6"></p><button onclick="back()" class="btn btn-secondary">Back</button>
+</div>
+
+<!-- 7 -->
+<div id="task7" class="section card p-4">
+<h4>7. Fruits Array – Third Element</h4>
+<input id="t7" class="form-control" placeholder="apple banana mango">
+<button class="btn btn-success mt-2" onclick="o7.innerText=t7.value.split(' ')[2]">Show</button>
+<p id="o7"></p><button onclick="back()" class="btn btn-secondary">Back</button>
+</div>
+
+<!-- 8 -->
+<div id="task8" class="section card p-4">
+<h4>8. Remove Duplicates</h4>
+<input id="t8" class="form-control">
+<button class="btn btn-success mt-2" onclick="o8.innerText=[...new Set(t8.value.split(' '))]">Remove</button>
+<p id="o8"></p><button onclick="back()" class="btn btn-secondary">Back</button>
+</div>
+
+<!-- 9 -->
+<div id="task9" class="section card p-4">
+<h4>9. Last Element</h4>
+<input id="t9" class="form-control">
+<button class="btn btn-success mt-2" onclick="o9.innerText=t9.value.split(' ').slice(-1)">Show</button>
+<p id="o9"></p><button onclick="back()" class="btn btn-secondary">Back</button>
+</div>
+
+<!-- 10 -->
+<div id="task10" class="section card p-4">
+<h4>10. Index of Element</h4>
+<input id="t10" class="form-control" placeholder="Array">
+<input id="k10" class="form-control mt-2" placeholder="Element">
+<button class="btn btn-success mt-2" onclick="o10.innerText=t10.value.split(' ').indexOf(k10.value)">Find</button>
+<p id="o10"></p><button onclick="back()" class="btn btn-secondary">Back</button>
+</div>
+
+<!-- 11 -->
+<div id="task11" class="section card p-4">
+<h4>11. Map – Double</h4>
+<input id="t11" class="form-control">
+<button class="btn btn-success mt-2" onclick="o11.innerText=t11.value.split(' ').map(n=>n*2)">Apply</button>
+<p id="o11"></p><button onclick="back()" class="btn btn-secondary">Back</button>
+</div>
+
+<!-- 12 -->
+<div id="task12" class="section card p-4">
+<h4>12. Map – Uppercase Strings</h4>
+<input id="t12" class="form-control">
+<button class="btn btn-success mt-2" onclick="o12.innerText=t12.value.split(' ').map(s=>s.toUpperCase())">Convert</button>
+<p id="o12"></p><button onclick="back()" class="btn btn-secondary">Back</button>
+</div>
+
+<!-- 13 -->
+<div id="task13" class="section card p-4">
+<h4>13. Splice Replace</h4>
+<input id="t13" class="form-control">
+<button class="btn btn-success mt-2" onclick="
+let a=t13.value.split(' ');
+a.splice(1,1,'NEW');
+o13.innerText=a;
+">Replace</button>
+<p id="o13"></p><button onclick="back()" class="btn btn-secondary">Back</button>
+</div>
+
+<!-- 14 -->
+<div id="task14" class="section card p-4">
+<h4>14. Splice Delete</h4>
+<input id="t14" class="form-control">
+<button class="btn btn-success mt-2" onclick="
+let a=t14.value.split(' ');
+a.splice(1,1);
+o14.innerText=a;
+">Delete</button>
+<p id="o14"></p><button onclick="back()" class="btn btn-secondary">Back</button>
+</div>
+
+<!-- 15 -->
+<div id="task15" class="section card p-4">
+<h4>15. Arithmetic Choice</h4>
+<input id="a15" class="form-control">
+<input id="b15" class="form-control mt-2">
+<select id="op15" class="form-select mt-2"><option>+</option><option>-</option><option>*</option><option>/</option></select>
+<button class="btn btn-success mt-2" onclick="o15.innerText=eval(a15.value+op15.value+b15.value)">Calc</button>
+<p id="o15"></p><button onclick="back()" class="btn btn-secondary">Back</button>
+</div>
+
+<!-- 16 -->
+<div id="task16" class="section card p-4">
+<h4>16. Swap Two Numbers</h4>
+<input id="a16" class="form-control">
+<input id="b16" class="form-control mt-2">
+<button class="btn btn-success mt-2" onclick="
+[a16.value,b16.value]=[b16.value,a16.value];
+o16.innerText='A:'+a16.value+' B:'+b16.value;
+">Swap</button>
+<p id="o16"></p><button onclick="back()" class="btn btn-secondary">Back</button>
+</div>
+
+<!-- 17 -->
+<div id="task17" class="section card p-4">
+<h4>17. Sum of Digits</h4>
+<input id="t17" class="form-control">
+<button class="btn btn-success mt-2" onclick="o17.innerText=[...t17.value].reduce((a,b)=>a+ +b,0)">Sum</button>
+<p id="o17"></p><button onclick="back()" class="btn btn-secondary">Back</button>
+</div>
+
+<!-- 18 -->
+<div id="task18" class="section card p-4">
+<h4>18. Reverse Number</h4>
+<input id="t18" class="form-control">
+<button class="btn btn-success mt-2" onclick="o18.innerText=t18.value.split('').reverse().join('')">Reverse</button>
+<p id="o18"></p><button onclick="back()" class="btn btn-secondary">Back</button>
+</div>
+
+<!-- 19 -->
+<div id="task19" class="section card p-4">
+<h4>19. Leap Year</h4>
+<input id="t19" class="form-control">
+<button class="btn btn-success mt-2" onclick="o19.innerText=(t19.value%4==0)?'Leap Year':'Not Leap'">Check</button>
+<p id="o19"></p><button onclick="back()" class="btn btn-secondary">Back</button>
+</div>
+
+<!-- 20 -->
+<div id="task20" class="section card p-4">
+<h4>20. 10-digit Validation</h4>
+<input id="t20" class="form-control">
+<button class="btn btn-success mt-2" onclick="o20.innerText=/^\d{10}$/.test(t20.value)?'Valid':'Invalid'">Validate</button>
+<p id="o20"></p><button onclick="back()" class="btn btn-secondary">Back</button>
+</div>
+
+<!-- 21 -->
+<div id="task21" class="section card p-4">
+<h4>21. Numeric/String Rule</h4>
+<input id="t21" class="form-control">
+<button class="btn btn-success mt-2" onclick="o21.innerText=isNaN(t21.value)?'Length:'+t21.value.length:'Result:'+(+t21.value+10)">Check</button>
+<p id="o21"></p><button onclick="back()" class="btn btn-secondary">Back</button>
+</div>
+
+<!-- 22 -->
+<div id="task22" class="section card p-4">
+<h4>22. Required Field Validation</h4>
+<input id="t22" class="form-control">
+<button class="btn btn-success mt-2" onclick="o22.innerText=t22.value?'Filled':'Required'">Check</button>
+<p id="o22"></p><button onclick="back()" class="btn btn-secondary">Back</button>
+</div>
+
+<!-- 23 -->
+<div id="task23" class="section card p-4">
+<h4>23. Age Validation (>=18)</h4>
+<input id="t23" class="form-control">
+<button class="btn btn-success mt-2" onclick="o23.innerText=t23.value>=18?'Allowed':'Not Allowed'">Check</button>
+<p id="o23"></p><button onclick="back()" class="btn btn-secondary">Back</button>
+</div>
+
+<!-- 24 -->
+<div id="task24" class="section card p-4">
+<h4>24. Signup Form</h4>
+<input class="form-control" placeholder="Name">
+<input class="form-control mt-2" placeholder="Email">
+<button class="btn btn-success mt-2">Submit</button>
+<button class="btn btn-danger mt-2">Reset</button>
+<button onclick="back()" class="btn btn-secondary mt-2">Back</button>
+</div>
+
+<!-- 25 -->
+<div id="task25" class="section card p-4">
+<h4>25. Show Submitted Data</h4>
+<button class="btn btn-success" onclick="o25.innerText='Success'">Show</button>
+<p id="o25"></p><button onclick="back()" class="btn btn-secondary">Back</button>
+</div>
+
+<!-- 26 -->
+<div id="task26" class="section card p-4">
+<h4>26. Reset Clears Output</h4>
+<button class="btn btn-danger" onclick="o26.innerText=''">Reset</button>
+<p id="o26">Output</p><button onclick="back()" class="btn btn-secondary">Back</button>
+</div>
+
+<!-- 27 -->
+<div id="task27" class="section card p-4">
+<h4>27. Person Object</h4>
+<button class="btn btn-success" onclick="o27.innerText=JSON.stringify({name:'John',age:22})">Create</button>
+<p id="o27"></p><button onclick="back()" class="btn btn-secondary">Back</button>
+</div>
+
+<!-- 28 -->
+<div id="task28" class="section card p-4">
+<h4>28. Store 3 Persons</h4>
+<button class="btn btn-success" onclick="o28.innerText=JSON.stringify([{n:'A'},{n:'B'},{n:'C'}])">Show</button>
+<p id="o28"></p><button onclick="back()" class="btn btn-secondary">Back</button>
+</div>
+
+<!-- 29 -->
+<div id="task29" class="section card p-4">
+<h4>29. Countdown Timer</h4>
+<button class="btn btn-success" onclick="
+let i=10;
+let t=setInterval(()=>{o29.innerText=i--; if(i<0)clearInterval(t)},1000);
+">Start</button>
+<p id="o29"></p><button onclick="back()" class="btn btn-secondary">Back</button>
+</div>
+
+<!-- 30 -->
+<div id="task30" class="section card p-4">
+<h4>30. Double Click – Clear Output</h4>
+<p id="o30" ondblclick="this.innerText=''">Double click me</p>
+<button onclick="back()" class="btn btn-secondary">Back</button>
+</div>
+
+</div>
+</body>
+</html>
+
+<!-- CONTACT -->
+<div class="contact">
+<h3>Contact Details</h3>
+<p><strong>Name:</strong> Liya Hanan</p>
+<p><strong>University:</strong> RNU Latvia</p>
+<p><strong>GitHub:</strong>
+<a href="https://github.com/liyaahanan" target="_blank">github.com/liyaahanan</a>
+</p>
+</div>
+
+</div>
+
+</body>
+</html>
